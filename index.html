@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshScan - Deteksi Kesegaran Buah</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>🍎 FreshScan</h1>
+        <p>Deteksi Kesegaran Buah dengan Teknologi AI</p>
+    </header>
+
+    <main class="container">
+        <h2>Periksa Kesegaran Buahmu</h2>
+        <p>Unggah gambar buah untuk mengetahui kondisinya.</p>
+
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="gambar" accept="image/*" required>
+            <button type="submit">Periksa Sekarang</button>
+        </form>
+
+        {% if pesan %}
+        <div class="hasil">
+            <h3>⚠️ Perhatian</h3>
+            <p>{{ pesan }}</p>
+        </div>
+        {% endif %}
+
+        {% if hasil %}
+        <div class="hasil">
+            <h3>Hasil Prediksi</h3>
+            <h2>{{ hasil }}</h2>
+            <p>Tingkat Keyakinan: {{ "%.2f"|format(confidence) }}%</p>
+        </div>
+        {% endif %}
+    </main>
+
+    <footer>
+        <p>FreshScan © 2026 | Machine Learning Project</p>
+    </footer>
+
+</body>
+</html>
